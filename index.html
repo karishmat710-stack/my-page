@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海風と石段の向こうに見た景色――心がほどける静岡の休日</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 45%, #fef3c7 100%);
+      --paper-bg: #fffdf8;
+      --ink: #0f2942;
+      --muted: #475569;
+      --ocean: #0284c7;
+      --teal: #0d9488;
+      --gold: #d97706;
+      --coral: #e11d48;
+      --line: #0f2942;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.85;
+      padding: 32px 16px 70px;
+      min-height: 100vh;
+    }
+
+    .outline-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      border: 2px solid var(--line);
+      padding: 32px 36px;
+      position: relative;
+      box-shadow: 10px 10px 0px var(--ocean);
+      animation: popIn 0.7s ease-out;
+    }
+
+    /* Top Outlined Header Bar */
+    .top-outline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .edition-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid var(--line);
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .lang-toggle {
+      display: flex;
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:first-child {
+      border-right: 1.5px solid var(--line);
+    }
+
+    .lang-btn.active {
+      background: var(--ocean);
+      color: #ffffff;
+    }
+
+    /* Headline Block */
+    .headline-section {
+      padding: 28px 0;
+      border-bottom: 4px double var(--line);
+    }
+
+    .headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.55rem, 3.3vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .byline {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .lead-outline-box {
+      border: 1.5px solid var(--line);
+      border-left: 6px solid var(--gold);
+      padding: 18px 22px;
+      background: linear-gradient(90deg, #fffbeb 0%, #f0f9ff 100%);
+      font-size: 1.01rem;
+    }
+
+    /* Vertical Outline Spine + 4 Spots */
+    .outline-timeline {
+      margin-top: 36px;
+      position: relative;
+      padding-left: 34px;
+      border-left: 2.5px dashed var(--ocean);
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .spot-outline-item {
+      position: relative;
+      border: 1.5px solid var(--line);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .spot-outline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spot-outline-item:hover {
+      transform: translate(-4px, -4px);
+    }
+
+    /* Individual Spot Color Themes */
+    .spot-1 { background: #fffdf5; }
+    .spot-1:hover { box-shadow: 6px 6px 0px var(--gold); }
+    .spot-1 .spot-tag, .spot-1 .node-badge {
+      background: #fef3c7;
+      border-color: var(--gold);
+      color: #b45309;
+    }
+
+    .spot-2 { background: #f5fbff; }
+    .spot-2:hover { box-shadow: 6px 6px 0px var(--ocean); }
+    .spot-2 .spot-tag, .spot-2 .node-badge {
+      background: #e0f2fe;
+      border-color: var(--ocean);
+      color: #0369a1;
+    }
+
+    .spot-3 { background: #f4fbf9; }
+    .spot-3:hover { box-shadow: 6px 6px 0px var(--teal); }
+    .spot-3 .spot-tag, .spot-3 .node-badge {
+      background: #ccfbf1;
+      border-color: var(--teal);
+      color: #0f766e;
+    }
+
+    .spot-4 { background: #fff7f8; }
+    .spot-4:hover { box-shadow: 6px 6px 0px var(--coral); }
+    .spot-4 .spot-tag, .spot-4 .node-badge {
+      background: #ffe4e6;
+      border-color: var(--coral);
+      color: #be123c;
+    }
+
+    /* Numbered Circle Node on the Outline Spine */
+    .node-badge {
+      position: absolute;
+      left: -51px;
+      top: 22px;
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+
+    .spot-outline-item:hover .node-badge {
+      transform: scale(1.12);
+    }
+
+    /* Alternate Photo Left/Right */
+    .spot-outline-item:nth-child(even) {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .spot-outline-item:nth-child(even) .photo-frame {
+      order: 2;
+      border-right: none;
+      border-left: 1.5px solid var(--line);
+    }
+
+    .photo-frame {
+      border-right: 1.5px solid var(--line);
+      min-height: 275px;
+      position: relative;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .spot-outline-item:hover .photo-frame img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 41, 66, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      letter-spacing: 0.04em;
+    }
+
+    .spot-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spot-tag {
+      display: inline-block;
+      width: fit-content;
+      border: 1.5px solid var(--line);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 2px 10px;
+      margin-bottom: 10px;
+    }
+
+    .spot-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .spot-text {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    /* Outlined Closing Footer */
+    .closing-outline {
+      margin-top: 38px;
+      border: 2px solid var(--line);
+      background: linear-gradient(90deg, #e0f2fe 0%, #ccfbf1 50%, #fef3c7 100%);
+      padding: 22px 26px;
+      text-align: center;
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      box-shadow: 5px 5px 0px var(--line);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .closing-outline.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Language Visibility */
+    [data-lang="en"] { display: none; }
+    body.show-en [data-lang="ja"] { display: none; }
+    body.show-en [data-lang="en"] { display: block; }
+    body.show-en .headline,
+    body.show-en .spot-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 780px) {
+      .outline-container {
+        padding: 22px 18px;
+        box-shadow: 6px 6px 0px var(--ocean);
+      }
+      .outline-timeline {
+        padding-left: 0;
+        border-left: none;
+      }
+      .node-badge { display: none; }
+      .spot-outline-item,
+      .spot-outline-item:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+      .spot-outline-item:nth-child(even) .photo-frame {
+        order: 0;
+        border-left: none;
+      }
+      .photo-frame {
+        border-right: none;
+        border-bottom: 1.5px solid var(--line);
+        min-height: 220px;
+      }
+      .spot-body { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="outline-container">
+    <!-- Top Bar -->
+    <header class="top-outline-bar">
+      <div class="edition-badge" data-lang="ja">静岡・清水 研修旅行記</div>
+      <div class="edition-badge" data-lang="en">SHIZUOKA SHIMIZU TRAVEL LOG</div>
+
+      <div class="lang-toggle" role="group" aria-label="Language Switch">
+        <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- Headline & Lead -->
+    <section class="headline-section">
+      <h1 class="headline" data-lang="ja">海風と石段の向こうに見た景色――心がほどける静岡の休日</h1>
+      <h1 class="headline" data-lang="en">The View Beyond the Sea Breeze and Stone Steps — A Heart-Unwinding Day in Shizuoka</h1>
+
+      <div class="byline" data-lang="ja">文：カリスマ・タマン ／ 訪問地：清水港・三保の松原・久能山東照宮</div>
+      <div class="byline" data-lang="en">By Karishma Tamang | Locations: Shimizu Port, Miho no Matsubara, Kunozan Toshogu</div>
+
+      <div class="lead-outline-box">
+        <p data-lang="ja">
+          バスが静岡へ近づくにつれ、車窓からは映画のワンシーンのように美しい海や街並みが次々と現れ、目的地に着く前から胸が高鳴った。海辺の賑わいから静かな松原、そして歴史ある高台の社殿まで、一歩進むごとに新しい景色と出会う充実した一日となった。
+        </p>
+        <p data-lang="en">
+          As the bus approached Shizuoka, stunning coastal and town scenery unfolded outside the window like scenes from a movie, building excitement even before reaching our first stop. From the lively waterfront to a quiet pine grove and a historic hilltop shrine, every step of the day brought a fresh view and memorable experience.
+        </p>
+      </div>
+    </section>
+
+    <!-- Outlined Timeline Sections -->
+    <main class="outline-timeline">
+
+      <!-- SPOT 01: IMG_4302.jpeg -->
+      <article class="spot-outline-item spot-1 reveal">
+        <div class="node-badge">01</div>
+        <div class="photo-frame">
+          <img src="IMG_4302.jpeg" alt="エスパルスドリームプラザ はとばキッチン">
+          <span class="photo-caption" data-lang="ja">はとばキッチン 店内からの眺め</span>
+          <span class="photo-caption" data-lang="en">View inside Hatoba Kitchen</span>
+        </div>
+        <div class="spot-body">
+          <span class="spot-tag">SPOT 01</span>
+          <h2 class="spot-title" data-lang="ja">エスパルスドリームプラザ「はとばキッチン」</h2>
+          <h2 class="spot-title" data-lang="en">S-Pulse Dream Plaza "Hatoba Kitchen"</h2>
+          <p class="spot-text" data-lang="ja">
+            最初に訪れた「エスパルスドリームプラザ」は想像以上に広く、館内には数多くの静岡土産が並び賑わっていた。昼食の「はとばキッチン」は開放感のある落ち着いた空間で、どの料理も美味しく思わず食べすぎてしまうほどだった。食後に2階を歩いていると、ネパールの雰囲気を感じさせる個性的な雑貨店を見つけ、思いがけない異文化との出会いに心が弾んだ。
+          </p>
+          <p class="spot-text" data-lang="en">
+            The first stop, S-Pulse Dream Plaza, was much larger than expected, filled with lively souvenir shops. Inside Hatoba Kitchen, the open and welcoming atmosphere made the meal even better—every dish was so delicious that I ended up eating plenty. While walking around the second floor afterward, I came across a unique shop with a distinctly Nepali vibe, an unexpected cultural discovery that made the visit even more exciting.
+          </p>
+        </div>
+      </article>
+
+      <!-- SPOT 02: cruise.jpg -->
+      <article class="spot-outline-item spot-2 reveal">
+        <div class="node-badge">02</div>
+        <div class="photo-frame">
+          <img src="all.jpg" alt="駿河湾クルーズ 清水港">
+          <span class="photo-caption" data-lang="ja">駿河湾クルーズ デッキからの眺め</span>
+          <span class="photo-caption" data-lang="en">View from the Suruga Bay Cruise Deck</span>
+        </div>
+        <div class="spot-body">
+          <span class="spot-tag">SPOT 02</span>
+          <h2 class="spot-title" data-lang="ja">駿河湾クルーズ（清水港）</h2>
+          <h2 class="spot-title" data-lang="en">Suruga Bay Cruise (Shimizu Port)</h2>
+          <p class="spot-text" data-lang="ja">
+            続いて乗船した「駿河湾クルーズ」では、船上のデッキから広がる清水港の景色と爽やかな海風を全身で味わった。あいにくの曇り空で富士山を見ることは叶わなかったが、帰り道に思いがけずイルカの姿を目にすることができ、自然がくれたサプライズに大きな感動を覚えた。
+          </p>
+          <p class="spot-text" data-lang="en">
+            Next, aboard the Suruga Bay Cruise, the view of Shimizu Port and the refreshing sea breeze from the top deck felt wonderful. Although cloudy skies kept Mt. Fuji hidden from view, spotting dolphins swimming along the way back turned into an unexpected natural surprise that made the ride truly special.
+          </p>
+        </div>
+      </article>
+
+      <!-- SPOT 03: IMG_4357.jpeg -->
+      <article class="spot-outline-item spot-3 reveal">
+        <div class="node-badge">03</div>
+        <div class="photo-frame">
+          <img src="IMG_4357.jpeg" alt="三保の松原の海と波">
+          <span class="photo-caption" data-lang="ja">三保の松原・穏やかな波打ち際</span>
+          <span class="photo-caption" data-lang="en">Miho no Matsubara Shoreline</span>
+        </div>
+        <div class="spot-body">
+          <span class="spot-tag">SPOT 03</span>
+          <h2 class="spot-title" data-lang="ja">三保の松原</h2>
+          <h2 class="spot-title" data-lang="en">Miho no Matsubara</h2>
+          <p class="spot-text" data-lang="ja">
+            3か所目の「三保の松原」は、今回の旅の中で最も心に残った場所だ。目の前に広がる海と涼しい潮風、そして穏やかに寄せる波の音に包まれ、時間の流れがゆっくりと感じられるほど静かで心地よいひとときを過ごすことができた。
+          </p>
+          <p class="spot-text" data-lang="en">
+            The third destination, Miho no Matsubara, was easily my favorite place of the entire trip. Standing before the open sea with a cool coastal breeze and the gentle rhythm of the waves, the whole area felt deeply peaceful—a quiet moment where time seemed to slow down.
+          </p>
+        </div>
+      </article>
+
+      <!-- SPOT 04: IMG_4379.jpeg -->
+      <article class="spot-outline-item spot-4 reveal">
+        <div class="node-badge">04</div>
+        <div class="photo-frame">
+          <img src="IMG_4379.jpeg" alt="久能山東照宮の頂上から見下ろす駿河湾">
+          <span class="photo-caption" data-lang="ja">石段を登りきった頂上からの絶景</span>
+          <span class="photo-caption" data-lang="en">Panoramic View from the Top of Kunozan</span>
+        </div>
+        <div class="spot-body">
+          <span class="spot-tag">SPOT 04</span>
+          <h2 class="spot-title" data-lang="ja">久能山東照宮</h2>
+          <h2 class="spot-title" data-lang="en">Kunozan Toshogu Shrine</h2>
+          <p class="spot-text" data-lang="ja">
+            最後に訪れた「久能山東照宮」では、長く急な石段を登るのに体力を奪われたが、頂上にたどり着いて見下ろした景色は、その疲れが一瞬で吹き飛ぶほどの絶景だった。静寂に包まれた歴史ある社殿の空気にも触れ、達成感とともに深い余韻が残った。
+          </p>
+          <p class="spot-text" data-lang="en">
+            At the final stop, Kunozan Toshogu Shrine, climbing the long, steep stone steps was physically tough, yet the panoramic view waiting at the top was more than worth every step. Walking through the serene, historic shrine grounds brought a quiet sense of accomplishment to the end of the journey.
+          </p>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Outlined Closing Box -->
+    <footer class="closing-outline reveal">
+      <p data-lang="ja">海風と歴史、そして思いがけない発見に彩られた静岡の一日は、いつまでも心に残る特別な記憶となった。</p>
+      <p data-lang="en">Colored by sea breezes, quiet history, and unexpected discoveries, this day in Shizuoka became a special memory that will stay with me.</p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const btnJa = document.getElementById('btn-ja');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'en') {
+        document.body.classList.add('show-en');
+        btnEn.classList.add('active');
+        btnJa.classList.remove('active');
+      } else {
+        document.body.classList.remove('show-en');
+        btnJa.classList.add('active');
+        btnEn.classList.remove('active');
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
